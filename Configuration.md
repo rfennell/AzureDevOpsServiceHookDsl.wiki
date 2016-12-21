@@ -2,43 +2,93 @@
 
 ## Distribution Media
 
-The service usually built as a MSDeploy package. This can be installed in a variety of ways i.e. IIS Manager or command line, and into a dedicated web site or virtual application, or using a Release pipeline. The choice is yours at installation time.
+The service is usually built as a MSDeploy package and stored as a [release](https://github.com/rfennell/VSTSServiceHookDsl/releases). This can be installed in a variety of ways i.e. part of a release pipeline, IIS Manager or via a .CMD from the command line.
 
-The service can also be built as a file system package. Which has been built and ZIP’d into a single file for ease of distribution in the downloads area 
+The service can also be built as a file system package, but you will need to do that yourself in Visual Studio 
 
-This documentation assumes installation into an Azure Web App, but it can be installed on a dedicated web site on your TFS server using the IIS Manager UI. You can however place the DSL endpoint on any IIS server or Azure WebApp instance your TFS/VSTS server can see. 
+This documentation assumes installation into an Azure Web App, but it can be installed on a dedicated web site on your TFS server using the IIS Manager UI. You can however place the DSL WEBAPI endpoint on any IIS server or Azure WebApp instance your TFS/VSTS server can see. 
 
 Note that if placing the DSL endpoint on the same server as the TFS AT you need to consider [Windows Loopback protection](https://support.microsoft.com/en-gb/kb/896861)
 
-Note that you can setup this service to make use of SSL or an existing site, this will require some additional setup steps, details of these can be found on Microsoft IIS documentation sites.
+Note that you can setup this service to make use of SSL or an web existing site, this will require some additional setup steps, details of these can be found on Microsoft IIS documentation sites.
 
 ## Installation
 
-This example assumes you are installing the WebAPI onto Azure, but it can be used on a private IIS instance too, I assume you will know how to do this.
+This example assumes you are installing the WebAPI onto Azure, but it can be used on a private IIS instance maybe running on an Azure IaaS VM too, but I assume you will know how to do this if it is something you need.
+
+### Setup the Web App
 
 1. Open the Azure Portal https://portal.azure.com 
 2. Create an new Web application, it can be on the "Free" resource plan, it needs nothing special
-3. Get the MSDeploy package
-    - Edit the setparameters.xml file with your web.config Settings (Overview blade, More menu, Download Publish profile)
-    - Use the .CMD file to publish to your new Azure site, getting the credentials from the Azure Portal 
+3. Get the MSDeploy package from the [releases page](https://github.com/rfennell/VSTSServiceHookDsl/releases) and un zip it. 
+4. In the **TfsEventsProcessor_MsDeploy** folder edit the **TfsEventsProcessor.SetParameters.xml** file with your web.config settings, replace the __XXX__ markers with your values. If you look at the **web.config** sample at the end if this section to enter you side it will provide sensible values.
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <setParameter name="IIS Web Application Name" value="__SiteName__" />
+  <setParameter name="EmailDomain" value="__EMAILDOMAIN__" />
+  <setParameter name="LogEventsToFile" value="__LOGEVENTSTOFILE__" />
+  <setParameter name="LoggingFolder" value="__LOGGINGFOLDER__" />
+  <setParameter name="SMTPServer" value="__SMTPSERVER__" />
+  <setParameter name="FromEmail" value="__FROMEMAIL__" />
+  <setParameter name="ScriptFile" value="__SCRIPTFILE__" />
+  <setParameter name="DSLFolder" value="__DSLFOLDER__" />
+  <setParameter name="ScriptFolder" value="__SCRIPTFOLDER__" />
+  <setParameter name="PAT" value="__PAT__" />
+  <setParameter name="PASSWORD" value="__PASSWORD__" />
+</parameters>
+```
+4. To upload to Azure you need the Publish Settings. You can find in the Azure Portal for the Web Application, select Overview blade > More menu (top right) > Download Publish profile
+5. Use the **TfsEventsProcessor.deploy.cmd** file to publish to your new Azure site, using the credentials from the Azure Portal 
 
 ```
 TFSAlertProcessor.deploy.cmd /y /m:"<PublishUrl>" -allowUntrusted /u:"<PublishUser>" /p:"<PublishPassword>" /a:Basic  
 ```
+6. You can check the site is up with a HTTP Get e.g. in a browser hit the url, you should get back a page with a version number and a machine name
 
-You do also have the option to build the the file system distribution and place the files in the root of the new new site via FTP.
+```
+http://<yoursite>.azurewebsites.net/api/webhook
+```
 
-## DSL Library
+The important settings to note that are not so obvious or confusing are
+- **PAT**: Set this if you are using a [Personal Access Tokens](https://www.visualstudio.com/en-us/docs/setup-admin/team-services/use-personal-access-tokens-to-authenticate), which is the best method to use for both TFS 2015 onwards and VSTS. If this is not set the Web site will fall back to using the default credentials of the AppPool running the code, which might be a good solution for on-premises systems.
+- **PASSWORD**: This is a confusing one, I admit; it is the password to connect to the WEBAPI endpoint used for the POST method. The confusing bit is I default the username to be **user1**. However, you can change both the username and password if you wish by editing the appropriate section in the **web.config** file (see below) once the installation is done.
 
-The main distribution media **DOES NOT** ship with an actual DSL library. This is because there is a good chance you will want to create your own.  So you therefore have three options
+_Of course, you do also have the option to build the the file system distribution and place the files in the root of the new site via FTP and ignore MSDeploy if you wish_
+
+### DSL Library
+
+The MSDeloy package **DOES NOT** ship with an actual DSL library, but it is in the Release ZIP. The main reason for this is because there is a good chance you will want to create your own DSL that allow linking to your own systems. So to install a DSL you therefore have three options
 
 - Create your own using samples provided
 - Download this projects source and build the provided reference implementation
-- **THE EASIST OPTION** Download the **TFSEventsProcessor.Dsl.dll** implementation from the same page as the main release
+- **THE EASIST OPTION** Get the **TFSEventsProcessor.Dsl.dll** implementation from the main release ZIP
 
-Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below)
+Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below). You will probably do this with an FTP client.
 
-## Web.Config (usually done once)
+### Registering Web Hook
+
+Once the webhook endpoint is up and running you can register it with TFS/VSTS (I will call it VSTS after this point, but the process is the same for TFS 2015 onwards)
+
+1. In VSTS open a Team Project
+2. Press the settings button/menu option and pick **Service Hooks** 
+3. Press the add button
+4. Pick the Web Hooks Option
+5. Pick the event you wish to trigger the call to the end  point
+6. Provide the connection details, at a minimum you need
+    - The URL e.g. http://<yoursite>.azurewebsites.net/api/webhook
+    - The username (as set in the web.config) e.g. user1
+    - The appropriate password
+7. You can use the test button to make sure you have these details correct, it sends a test message which can be useful to check out all your logging and setup.
+
+### Day to Day
+
+Once it is all setup you can monitor what is happening on the Team Projects Service Hooks page
+
+![Service Hook Screenshot](servicehook1.png)
+
+## Web.Config Reference
 
 All the service configuration is done via the web.config installed by MSDeploy in the previous steps. 
 
@@ -87,22 +137,7 @@ If editing the web.config you can:
     <add key="PAT" value="" />
     
   </appSettings>
-  <!--
-    For a description of web.config changes see http://go.microsoft.com/fwlink/?LinkId=235367.
-
-    The following attributes can be set on the <httpRuntime> tag.
-      <system.Web>
-        <httpRuntime targetFramework="4.5" />
-      </system.Web>
-  -->
-  <system.web>
-    <compilation debug="true" targetFramework="4.6.1" />
-    <pages controlRenderingCompatibilityVersion="4.0" />
-  </system.web>
-  
-  ..... all the rest of the file 
+   ..... all the rest of the file 
 ```
  
-
-## Registering Web Hook
 

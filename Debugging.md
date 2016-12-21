@@ -9,7 +9,7 @@ REMEMBER if you enable this feature files will be created in the dump folder whi
     - If running on an IIS instance, view the Debug Trace output. You can attach a Visual Studio debugger; but the best way to do this on a production environment is run the SysInternals DebugView (note that this needs to be ‘run as administrator’ to see all log information for all processes).
     - If running on an IIS instance, send errors to the Windows event log (see https://tfsalertsdsl.codeplex.com/releases/view/126004)
     - The one I use most - send logging to a file
-
+- I found a good way to test the service is to use a dumped event .JSON block (see above) with [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop?hl=en) to submit this JSON back into the REST endpoint running on my local Dev PC in Visual Studio (after suitably editing my local web.config file). 
 
 The following **nLog.config** file provides examples of logging options. Any nLog targets can be used as needed
 
