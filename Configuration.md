@@ -40,10 +40,15 @@ This example assumes you are installing the WebAPI onto Azure, but it can be use
 </parameters>
 ```
 4. To upload to Azure you need the Publish Settings. You can find in the Azure Portal for the Web Application, select Overview blade > More menu (top right) > Download Publish profile
-5.Use the **TfsEventsProcessor.deploy.cmd** file to publish to your new Azure site, using the credentials from the Azure Portal 
+5. Use the **TfsEventsProcessor.deploy.cmd** file to publish to your new Azure site, using the credentials from the Azure Portal 
 
 ```
 TFSAlertProcessor.deploy.cmd /y /m:"<PublishUrl>" -allowUntrusted /u:"<PublishUser>" /p:"<PublishPassword>" /a:Basic  
+```
+6. You can check the site is up with a HTTP Get e.g. in a browser hit the url, you should get back a page with a version number and a machine name
+
+```
+http://<yoursite>.azurewebsites.net/api/webhook
 ```
 
 The important settings to note that are not so obvious or confusing are
@@ -62,8 +67,26 @@ The MSDeloy package **DOES NOT** ship with an actual DSL library, but it is in t
 
 Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below). You will probably do this with an FTP client.
 
-## Registering Web Hook
+### Registering Web Hook
 
+Once the webhook endpoint is up and running you can register it with TFS/VSTS (I will call it VSTS after this point, but the process is the same for TFS 2015 onwards)
+
+1. In VSTS open a Team Project
+2. Press the settings button/menu option and pick **Service Hooks** 
+3. Press the add button
+4. Pick the Web Hooks Option
+5. Pick the event you wish to trigger the call to the end  point
+6. Provide the connection details, at a minimum you need
+    - The URL e.g. http://<yoursite>.azurewebsites.net/api/webhook
+    - The username (as set in the web.config) e.g. user1
+    - The appropriate password
+7. You can use the test button to make sure you have these details correct, it sends a test message which can be useful to check out all your logging and setup.
+
+### Day to Day
+
+Once it is all setup you can monitor what is happening on the Team Projects Service Hooks page
+
+![Service Hook Screenshot](servicehook1.png)
 
 ## Web.Config Reference
 
