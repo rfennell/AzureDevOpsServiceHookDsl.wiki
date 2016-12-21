@@ -1,6 +1,6 @@
 # Content
 
-- [Development]([Development.md]) - How to work on the code base
+- [Development](Development.md) - How to work on the code base
 - [Configuration](Configuration.md) - How to install the tool on a production system
 - [Sample DSL Scripts](SampleDSLScripts.md) - How to write a script, with some samples
 - [DSL Library Methods](DSLLibraryMethods.md) - The methods in the shipped TFS DSL assembly
