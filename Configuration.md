@@ -75,7 +75,12 @@ Once the webhook endpoint is up and running you can register it with TFS/VSTS (I
 2. Press the settings button/menu option and pick **Service Hooks** 
 3. Press the add button
 4. Pick the Web Hooks Option
-5. Pick the event you wish to trigger the call to the end  point
+5. Pick the event you wish to trigger the call to the end point. Note that at this time not all the possible triggers are supported by the samples in the DSL (but you can add any you need). The ones there are sample for are:
+    - build.complete
+    - workitem.created
+    - workitem.updated 
+    - git.push
+    - tfvc.checkin
 6. Provide the connection details, at a minimum you need
     - The URL e.g. http://<yoursite>.azurewebsites.net/api/webhook
     - The username (as set in the web.config) e.g. user1
