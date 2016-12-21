@@ -1,6 +1,6 @@
 # Development
 
-The solution contains the following
+The solution was build in Visual Studio 2015 and contains the following
 
 ## TFSEventsProcessor
 A MVC WebAPI project has been created which is configured to be deployed as a MSDeploy package. As this has been built using MVC WebAPI it is plausible to rebuild it to be deployed in other forms such as a Windows Service or a self hosted EXE. 
