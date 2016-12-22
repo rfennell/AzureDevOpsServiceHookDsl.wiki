@@ -11,9 +11,10 @@ The full list of DSL methods can be found by inspecting the DSL library project.
 
 The TFS DSL, at time of writing, provides the following methods, check the code base for the current list in the project [tfseventsprocessor.dsl](https://github.com/rfennell/VSTSServiceHookDsl/blob/master/TFSEventsProcessor.Dsl/DslLibrary.cs)
 
+Trigger events that have sample scripts that show how to more data related to the trigger 
 - AddBuildTag - Sets a tag on a build
 - CreateWorkItem - Create a new work item
-- GetBuildArgument - Get a build argument value (Added in 1.0.1.0)
+- GetBuildArgument - Get a build argument value 
 - GetBuildDetails - Gets the details of a build from TFS
 - GetBuildTags - Gets the tags on a build from TFS
 - GetChangesetDetails - Gets a changeset from TFS
@@ -32,3 +33,5 @@ scripts
 1 to 2
 - SetBuildRetension - Sets the build retention
 - UpdateWorkItem - Saves a work item back to TFS
+
+All other trigger events are handled, but there are no sample scripts, or method to more data related to the trigger,
