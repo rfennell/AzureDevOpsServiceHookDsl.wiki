@@ -12,6 +12,9 @@ A pair of class libraries, one that holds the actual TFS DSL definitions, the ot
 
 In the case of the TFS DSL all the actual TFS API calls are within the WINAPI service project.
 
+## ARMTemplate
+An Azure Resource Management Template that build an Azure Web App suitable to run the WebAPI. This is consumed usually as part of a Release Pipeline
+
 ## TFSEventsProcessor.test
 
 All the unit tests are in their own project. They use nUnit, this was historically used over MSTest because MSTest changes the location, it tries to load external files (such as scripts) from depending if it is run in VS or a build sever,  nUnit does not suffer this problem. 
