@@ -54,8 +54,8 @@ http://<yoursite>.azurewebsites.net/api/webhook
 **It is important to remember that at present there is a one to one relationship between this WEBAPI site and a TFS/VSTS instance if you are using a PAT token for authentication. This is not the case if using default credentials within a on-premise setup as the AppPool service account could be granted rights on any number of TFS servers**
 
 The important settings to note that are not so obvious or confusing are
-- **PAT**: Set this if you are using a [Personal Access Tokens](https://www.visualstudio.com/en-us/docs/setup-admin/team-services/use-personal-access-tokens-to-authenticate), which is the best method to use for both TFS 2015 onwards and VSTS. If this is not set the Web site will fall back to using the default credentials of the AppPool running the code, which might be a good solution for on-premises systems.
-- **PASSWORD**: This is a confusing one, I admit; it is the password to connect to the WEBAPI endpoint used for the POST method. The confusing bit is I default the username to be **user1**. However, you can change both the username and password if you wish by editing the appropriate section in the **web.config** file (see below) once the installation is done.
+- **PAT**: Set this if you are using a global [Personal Access Tokens](https://www.visualstudio.com/en-us/docs/setup-admin/team-services/use-personal-access-tokens-to-authenticate) that will be used for all callbacks to the VSTS server that generated the trigger. This is the best method to use for both TFS 2015 onwards and VSTS. If this is not set the Web site will look for an entry on **VSTSIdentity** section where it tried to find a pair that matches this VSTS instance name to provide a PAT. If all this fails, it falls back to using the default credentials of the AppPool running the code, which might be a good solution for on-premises systems.
+- **PASSWORD**: This is potentially another confusing one, I admit; it is the password to connect to the WEBAPI endpoint used for the POST method. The confusing bit is I default the username to be **user1**. However, you can change both the username and password if you wish by editing the appropriate section in the **web.config** file (see below) once the installation is done.
 
 _Of course, you do also have the option to build the the file system distribution and place the files in the root of the new site via FTP and ignore MSDeploy if you wish_
 
@@ -109,13 +109,16 @@ If editing the web.config you can:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <configSections>
+   <configSections>
     <section name="Users" type="System.Configuration.NameValueSectionHandler" />
+    <section name="VSTSInstance" type="System.Configuration.NameValueSectionHandler" />
   </configSections>
   <Users>
-    <!-- Accounts that can be used to access the REST endpoint for a POST-->
     <add key="user1" value="Pass@w0rd1" />
   </Users>
+  <VSTSInstance>
+    <add key="[your instance].visualstudio.com" value="[your personal access token]" />
+  </VSTSInstance>
   <appSettings>
     <!-- The domain name to append to the user names associated with work items and name not a UPN -->
     <add key="EmailDomain" value="domain.local" />
