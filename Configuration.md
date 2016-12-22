@@ -51,6 +51,8 @@ TFSAlertProcessor.deploy.cmd /y /m:"<PublishUrl>" -allowUntrusted /u:"<PublishUs
 http://<yoursite>.azurewebsites.net/api/webhook
 ```
 
+**It is important to remember that at present there is a one to one relationship between this WEBAPI site and a TFS/VSTS instance if you are using a PAT token for authentication. This is not the case if using default credentials within a on-premise setup as the AppPool service account could be granted rights on any number of TFS servers**
+
 The important settings to note that are not so obvious or confusing are
 - **PAT**: Set this if you are using a [Personal Access Tokens](https://www.visualstudio.com/en-us/docs/setup-admin/team-services/use-personal-access-tokens-to-authenticate), which is the best method to use for both TFS 2015 onwards and VSTS. If this is not set the Web site will fall back to using the default credentials of the AppPool running the code, which might be a good solution for on-premises systems.
 - **PASSWORD**: This is a confusing one, I admit; it is the password to connect to the WEBAPI endpoint used for the POST method. The confusing bit is I default the username to be **user1**. However, you can change both the username and password if you wish by editing the appropriate section in the **web.config** file (see below) once the installation is done.
