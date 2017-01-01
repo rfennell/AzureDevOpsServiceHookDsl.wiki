@@ -1,15 +1,15 @@
 # Development
 
 ## Project in the Solution
-The solution was build in Visual Studio 2015 and contains the following
+The solution was built in Visual Studio 2015 and contains the following
 
 ### TFSEventsProcessor
-A MVC WebAPI project has been created which is configured to be deployed as a MSDeploy package. As this has been built using MVC WebAPI it is plausible to rebuild it to be deployed in other forms such as a Windows Service or a self hosted EXE. 
+A MVC WebAPI project has been created which is configured to be deployed as a MSDeploy package. 
 
 This project contains the code to load the DSL assembly dynamically at runtime using MEF
 
 ### TFSEventsProcessor.DSL & Sample.DSL
-A pair of class libraries, one that holds the actual TFS DSL definitions, the other is a sample DSL used to test loading multiple libraries. These two assemblies are basically wrappers for methods within the WEBAPi project. 
+A pair of class libraries, one that holds the actual TFS DSL definitions, the other is a sample DSL used to test loading multiple libraries. These two assemblies are basically wrappers for methods within the WEBAPI project. 
 
 In the case of the TFS DSL all the actual TFS API calls are within the WINAPI service project.
 
@@ -18,7 +18,7 @@ An Azure Resource Management Template that build an Azure Web App suitable to ru
 
 ### TFSEventsProcessor.test
 
-All the unit tests are in their own project. They use nUnit, this was historically used over MSTest because MSTest changes the location, it tries to load external files (such as scripts) from depending if it is run in VS or a build sever,  nUnit does not suffer this problem. 
+All the unit tests are in their own project. They use nUnit, this was historically used over MSTest because MSTest changes the location from which it tries to load external files (such as scripts) depending if it is running in VS or a build sever,  nUnit does not suffer this problem. 
 
 **Note:** I am not sure this is still an issue with MSTest2 and the newer VSTS build systems. But it is not worth the effort to change.
 
@@ -33,7 +33,7 @@ The project builds against the [TFS/VSTS REST API](https://www.visualstudio.com/
 [IronPython](http://ironpython.net/) is used to provide the scripting engine that underpins the framework.
 
 ### Newtonsoft Json.NET
-Newtonsoft Json.NET is used to provide all the JSON data handling. Its JObjects are now passed to the underlying Python Scripts.
+Newtonsoft Json.NET is used to provide all the JSON data handling. It's JObjects are now passed to the underlying Python Scripts.
  
 
 All assembly references are handled via Nuget
@@ -41,4 +41,4 @@ All assembly references are handled via Nuget
 ## And any strange things you might not notice at first....
 The unit test project copies the test DSL assemblies to a sub folder as a post build step. This means that the MEF loader only has to try to load valid DSL assemblies if it is pointed at this folder, as opposed to scanning the whole contents of the bin folder.
 
-Moving the DSL assemblies to their own folder was much easier, and already a supported feature. The alternative would be to create a safe loader helper, some like this answer on stackOverflow.
+Moving the DSL assemblies to their own folder was much easier, and already a supported feature. The alternative would be to create a safe loader helper, some like [this answer on stackOverflow](http://stackoverflow.com/questions/4144683/handle-reflectiontypeloadexception-during-mef-composition).
