@@ -1,5 +1,13 @@
 # Configuration
 
+## Tested Platforms
+
+As the processing is handled by a .NET MVC web site called via a HTTP REST call then it should work with any version of TFS that can make a Service Hook call. 
+
+The majority of the development has been done against VSTS.
+
+The system has also been tested against TFS 2015 and 2017, but not as extensively 
+
 ## Distribution Media
 
 The service is usually built as a MSDeploy package and stored as a [release](https://github.com/rfennell/VSTSServiceHookDsl/releases). This can be installed in a variety of ways i.e. part of a release pipeline, IIS Manager or via a .CMD from the command line.
