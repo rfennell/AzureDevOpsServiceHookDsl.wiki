@@ -1,7 +1,9 @@
 # Development
 
 ## Project in the Solution
-The solution was built in Visual Studio 2015 and contains the following
+The solution was orginally built in Visual Studio 2015 against .NET 4.6.1. However, there is reason the .NET version cannot be changed to an older versions, it has been tested with 4.5.1. This is possible as the code does not make us of any new features of .NET 4.6.x
+
+The solution contains the following
 
 ### TFSEventsProcessor
 A MVC WebAPI project has been created which is configured to be deployed as a MSDeploy package. 
