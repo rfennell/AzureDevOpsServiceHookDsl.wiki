@@ -3,7 +3,7 @@
 - [Development](Development) - How to work on the code base
 - [Configuration](Configuration) - How to install the tool on a production system
 - [Sample DSL Scripts](SampleDSLScripts) - How to write a script, with some samples
-- [DSL Library Methods](DSLLibraryMethods) - The methods in the shipped TFS DSL assembly
+- [DSL Library Methods](DSLLibraryMethods) - The 'domain specific language' methods you can use in your Python scripts as shipped in project's TFS DSL assembly
 - [Debugging](Debugging) - How to get logging out of the system
 
 ## Background Reference Material
