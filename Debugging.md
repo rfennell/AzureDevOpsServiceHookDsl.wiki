@@ -1,5 +1,3 @@
-# Debugging
-
 To assist in debugging the administrator can
 
 - Enable logging in the web.config: using the LogEventsToFile settings. If this is set on, then an JSON file will be dropped in the  specified logging folder. 
