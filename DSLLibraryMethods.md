@@ -1,5 +1,3 @@
-### DSL Library Methods
-
 The full list of DSL methods can be found by inspecting the DSL library project.
 
 [MEF](https://msdn.microsoft.com/en-us/library/dd460648(v=vs.110).aspx) is used to load the DslLibrary assembly at runtime. This library can be extended or replaced, the only requirement for DSL Library is that it implements the IDslLibray interface. This requires four properties are set
