@@ -1,5 +1,3 @@
-## Sample DSL Script
-
 The web service is configured to run a script (via the web.config) when the service end point is called. The path to this script file path is define as for the email template .
 
 The script is written in IronPython if the general form
