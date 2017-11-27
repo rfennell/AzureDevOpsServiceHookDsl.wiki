@@ -1,5 +1,3 @@
-# Configuration
-
 ## Tested Platforms
 
 As the processing is handled by a .NET MVC web site called via a HTTP REST call then it should work with any version of TFS that can make a Service Hook call. 
