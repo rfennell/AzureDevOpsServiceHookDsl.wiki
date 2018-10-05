@@ -45,12 +45,21 @@ This example assumes you are installing the WebAPI onto Azure, but it can be use
   <setParameter name="PASSWORD" value="__PASSWORD__" />
 </parameters>
 ```
+
+**Note:** As an alternative you could set these values via the Azure Portal as Application Settings, this is probably a more secure option
+
 4. To upload to Azure you need the Publish Settings. You can find in the Azure Portal for the Web Application, select Overview blade > More menu (top right) > Download Publish profile
 5. Use the **TfsEventsProcessor.deploy.cmd** file to publish to your new Azure site, using the credentials from the Azure Portal 
 
 ```
-TFSAlertProcessor.deploy.cmd /y /m:"<PublishUrl>" -allowUntrusted /u:"<PublishUser>" /p:"<PublishPassword>" /a:Basic  
+TfsEventsProcessor.deploy.cmd /y /m:"<PublishUrl>" -allowUntrusted /u:"<PublishUser>" /p:"<PublishPassword>" /a:Basic  
 ```
+eg.
+
+```
+TfsEventsProcessor.deploy.cmd  /y /m:https://mywebsite.scm.azurewebsites.net:443/msdeploy.axd -allowUntrusted /u:"$mywebsite" /p:"1234567890qwertyuiop" /a:Basic
+```
+
 6. You can check the site is up with a HTTP Get e.g. in a browser hit the url, you should get back a page with a version number and a machine name
 
 ```
