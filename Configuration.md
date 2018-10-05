@@ -37,16 +37,18 @@ This example assumes you are installing the WebAPI onto Azure, but it can be use
   <setParameter name="LogEventsToFile" value="__LOGEVENTSTOFILE__" />
   <setParameter name="LoggingFolder" value="__LOGGINGFOLDER__" />
   <setParameter name="SMTPServer" value="__SMTPSERVER__" />
+  <setParameter name="SMTPPort" value="__SMTPPORT__" />
+  <setParameter name="SMTPUsername" value="__SMTPUSERNAME__" />
+  <setParameter name="SMTPPassword" value="__SMTPPASSWORD__" />
   <setParameter name="FromEmail" value="__FROMEMAIL__" />
   <setParameter name="ScriptFile" value="__SCRIPTFILE__" />
   <setParameter name="DSLFolder" value="__DSLFOLDER__" />
   <setParameter name="ScriptFolder" value="__SCRIPTFOLDER__" />
   <setParameter name="PAT" value="__PAT__" />
-  <setParameter name="PASSWORD" value="__PASSWORD__" />
 </parameters>
 ```
 
-**Note:** As an alternative you could set these values via the Azure Portal as Application Settings, this is probably a more secure option
+**Note:** As an alternative you could set these values via the Azure Portal as Application Settings, this is probably a more secure option, see below
 
 4. To upload to Azure you need the Publish Settings. You can find in the Azure Portal for the Web Application, select Overview blade > More menu (top right) > Download Publish profile
 5. Use the **TfsEventsProcessor.deploy.cmd** file to publish to your new Azure site, using the credentials from the Azure Portal 
@@ -82,13 +84,13 @@ The MSDeloy package **DOES NOT** ship with an actual DSL library, but it is in t
 - Download this projects source and build the provided reference implementation
 - **THE EASIST OPTION** Get the **TFSEventsProcessor.Dsl.dll** implementation from the main release ZIP
 
-Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below). You will probably do this with an FTP client.
+Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below). You will probably do this with an FTP client. Or you could use the [App Service Editor](https://www.hanselman.com/blog/AzureAppServiceSecretsAndWebSiteHiddenGems.aspx) in the Azure Portal, this is a good tool for debug too.
 
 ### Registering Web Hook
 
-Once the webhook endpoint is up and running you can register it with TFS/VSTS (I will call it VSTS after this point, but the process is the same for TFS 2015 onwards)
+Once the webhook endpoint is up and running you can register it with Azure DevOps Server or Service (TFS/VSTS) I will call it Azure DevOps after this point, but the process is the same for TFS 2015 onwards
 
-1. In VSTS open a Team Project
+1. In Azure DevOps open a Team Project
 2. Press the settings button/menu option and pick **Service Hooks** 
 3. Press the add button
 4. Pick the Web Hooks Option
@@ -119,7 +121,7 @@ If editing the web.config you can:
 - edited manually as needed using Notepad or any other text editor and ftp/copy the files to the correct location.
 - edited the values as part of a release deployment pipeline
 
-**Important** If you are using Azure you also have the option to set the [Application Settings](https://azure.microsoft.com/en-us/blog/windows-azure-web-sites-how-application-strings-and-connection-strings-work/) via the Azure Portal. THis will override the setting in the web.config.
+**Important** If you are using Azure you also have the option to set the [Application Settings](https://azure.microsoft.com/en-us/blog/windows-azure-web-sites-how-application-strings-and-connection-strings-work/) via the Azure Portal. This will override the setting in the web.config, but not the PAT token or Password as these are not stored in the AppSettings section
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
