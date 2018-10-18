@@ -44,7 +44,7 @@ This example assumes you are installing the WebAPI onto Azure, but it can be use
   <setParameter name="ScriptFile" value="__SCRIPTFILE__" />
   <setParameter name="DSLFolder" value="__DSLFOLDER__" />
   <setParameter name="ScriptFolder" value="__SCRIPTFOLDER__" />
-  <setParameter name="PAT" value="__PAT__" />
+  <setParameter name="UseSubscriptionId" value="__USESUBSCRIPTIONID__" />
 </parameters>
 ```
 
@@ -160,8 +160,8 @@ If editing the web.config you can:
     <add key="DSLFolder" value="~/dsl" />
     <!-- The location to load DSL library from-->
     <add key="ScriptFolder" value="~/scriptfolder" />
-    <!-- The PAT to use in place of default creds of IIS AppPool, default creds used if blank-->
-    <add key="PAT" value="" />
+    <!-- True if the subscriptionID should be used for the script name or the event name if a default script is not set -->
+    <add key="UseSubscriptionId" value="False" />
     
   </appSettings>
    ..... all the rest of the file 
