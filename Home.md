@@ -8,7 +8,7 @@
 
 ## Background Reference Material
 
-- [VSTS/TFS Web Hook Overview](https://www.visualstudio.com/en-us/docs/integrate/api/hooks/overview)
+- [Azure DevOps Service Web Hooks Overview](https://www.visualstudio.com/en-us/docs/integrate/api/hooks/overview)
 - [Setting up Service Hooks](https://www.visualstudio.com/en-us/docs/integrate/get-started/service-hooks/services/webhooks)
 - [MSDeploy command line deployment](http://technet.microsoft.com/en-us/library/dd569106(v=WS.10).aspx)
 - [DebugView](http://technet.microsoft.com/en-us/sysinternals/bb896647.aspx)
