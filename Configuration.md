@@ -142,6 +142,14 @@ Once the webhook endpoint is up and running you can register it with Azure DevOp
     - The appropriate password (as set in the web.config)
 7. You can use the test button to make sure you have these details correct, it sends a test message which can be useful to check out all your logging and setup.
 
+### What Script to run
+
+You have a number of options
+
+- Specify the name of a script in **ScriptFile** setting in the **web.config**. This is run for all events
+- Leave the name for the script in the **web.config** empty and the **UseSubscriptionId** set to **false** and the name of the event e.g. **workitem.created** will be used as the scriptname 
+- Leave the name for the script in the **web.config** empty and the **UseSubscriptionId** set to **true** and the subscriptionID of the event, a GUID will be used as the scriptname. This is the prefered option as it allows a single WEBAPI to support many scripts, one per subscription.  
+
 ### Day to Day
 
 Once it is all setup you can monitor what is happening on the Team Projects Service Hooks page
