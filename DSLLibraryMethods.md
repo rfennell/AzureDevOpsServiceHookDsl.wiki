@@ -7,7 +7,7 @@ The full list of DSL methods can be found by inspecting the DSL library project.
 - EventDataProvider - The raw event JSON processor
 - ScriptFolder - ScriptFolder
 
-The TFS DSL, at time of writing, provides the following methods, check the code base for the current list in the project [tfseventsprocessor.dsl](https://github.com/rfennell/VSTSServiceHookDsl/blob/master/TFSEventsProcessor.Dsl/DslLibrary.cs)
+The TFS DSL, at time of writing, provides the following methods, check the code base for the current list in the project [tfseventsprocessor.dsl](https://github.com/rfennell/AzureDevOpsServiceHookDsl/blob/master/AzureDevOpsEventsProcessor.Dsl/DslLibrary.cs)
 
 Trigger events that have sample scripts that show how to more data related to the trigger 
 - AddBuildTag - Sets a tag on a build
