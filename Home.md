@@ -1,5 +1,6 @@
 # Content
 
+- [Release](https://github.com/rfennell/AzureDevOpsServiceHookDsl/releases) - List of releases
 - [Development](Development) - How to work on the code base
 - [Configuration](Configuration) - How to install the tool on a production system
 - [Sample DSL Scripts](SampleDSLScripts) - How to write a script, with some samples
