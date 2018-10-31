@@ -71,6 +71,25 @@ AzureDevOpsEventsProcessor.deploy.cmd  /y /m:https://mywebsite.scm.azurewebsites
 ```
 http://<yoursite>.azurewebsites.net/api/webhook
 ```
+### Other Deployment Options
+
+_Of course, you do also have the option to build the the file system distribution and place the files in the root of the new site via FTP and ignore MSDeploy if you wish_
+
+## Authentication
+
+_This is probably the most complex part to get your head around_
+
+There are two parts to the authentication
+
+- From the Azure DevOps Service Hook to the WebApi (as username & password pair from the **web.config**)
+- From the WebApi back to the Azure DevOps instance to get extra data and update things (probably as PAT _see below_)
+
+**Both these pieces of authentication details are stored in the **web.config** file, but not in the **AppSettings** section, so cannot be overridden by the Azure Application Settings. **
+
+**Hence it is probably best that these values are set either**
+
+**- via the MSDeploy process detailed above**
+**- manually**
 
 ### Authentication back from the Event Processor back to Azure DevOps
 
@@ -108,11 +127,7 @@ The WEBAPI is secured using a username and password that are stored in the **web
   </Users>
 ```
 
-### Other Deployment Options
-
-_Of course, you do also have the option to build the the file system distribution and place the files in the root of the new site via FTP and ignore MSDeploy if you wish_
-
-### DSL Library
+## DSL Library
 
 The MSDeloy package **DOES NOT** ship with an actual DSL library, but it is in the Release ZIP. The main reason for this is because there is a good chance you will want to create your own DSL that allow linking to your own systems. So to install a DSL you therefore have three options
 
@@ -122,7 +137,7 @@ The MSDeloy package **DOES NOT** ship with an actual DSL library, but it is in t
 
 Whichever option (or options, remember you can have multiple DSL libraries loaded at the same time) you choose place the DLL(s) in the folder specified in the web.config (see below). You will probably do this with an FTP client. Or you could use the [App Service Editor](https://www.hanselman.com/blog/AzureAppServiceSecretsAndWebSiteHiddenGems.aspx) in the Azure Portal, this is a good tool for debug too.
 
-### Registering Web Hook
+## Registering Web Hook
 
 Once the webhook endpoint is up and running you can register it with Azure DevOps Server or Service (TFS/VSTS) I will call it Azure DevOps after this point, but the process is the same for TFS 2015 onwards
 
@@ -150,7 +165,7 @@ You have a number of options
 - Leave the name for the script in the **web.config** empty and the **UseSubscriptionId** set to **false** and the name of the event e.g. **workitem.created** will be used as the scriptname 
 - Leave the name for the script in the **web.config** empty and the **UseSubscriptionId** set to **true** and the subscriptionID of the event, a GUID will be used as the scriptname. This is the prefered option as it allows a single WEBAPI to support many scripts, one per subscription.  
 
-### Day to Day
+## Day to Day
 
 Once it is all setup you can monitor what is happening on the Team Projects Service Hooks page
 
