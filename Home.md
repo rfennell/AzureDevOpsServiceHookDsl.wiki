@@ -1,3 +1,9 @@
+<hr>
+
+### IT IS RECOMMENDED THAT YOU CONSIDER AN ALTERNATIVE TOOL [AGGREGATOR CLI](https://github.com/tfsaggregator/aggregator-cli) AS IT IS UNDER ACTIVE DEVELOPMENT
+
+<hr>
+
 # Content
 
 - [Releases](https://github.com/rfennell/AzureDevOpsServiceHookDsl/releases) - List of releases
